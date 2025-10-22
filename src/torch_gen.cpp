@@ -319,7 +319,7 @@ std::map<std::string, std::unique_ptr<TorchAPI>> read_torch_api_sigs() {
   return apis;
 }
 
-void gen_torch_drivers(const fs::path& output_dir) {
+void gen_torch_drivers(const fs::path& output_dir, const std::string& lang) {
   std::map<std::string, std::unique_ptr<TorchAPI>> apis = read_torch_api_sigs();
 
   TorchFuncFDG generator_func;
@@ -378,8 +378,8 @@ std::string gen_torch_pov_code(const std::string& target_api,
   PDG_CHECK(false, "Unknown API `" + target_api + "`");
 }
 
-void gen_torch_pov(const fs::path& buggy_input_dir,
-                   const fs::path& output_dir) {
+void gen_torch_pov(const fs::path& buggy_input_dir, const fs::path& output_dir,
+                   const std::string& lang) {
   Writer writer("torch", "pov", output_dir);
   for (const auto& entry : fs::directory_iterator(buggy_input_dir)) {
     auto path = entry.path();

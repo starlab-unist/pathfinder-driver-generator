@@ -13,6 +13,7 @@ namespace fs = std::filesystem;
 enum PDG_OPTION {
   OPT_DLL,
   OPT_DLL_VERSION,
+  OPT_LANG,
   OPT_MODE,
   OPT_WO_STAGED,
   OPT_BUGGY_INPUT_DIR,
@@ -24,6 +25,7 @@ enum PDG_OPTION {
 option longopts[] = {
     {"dll", required_argument, NULL, OPT_DLL},
     {"dll_version", required_argument, NULL, OPT_DLL_VERSION},
+    {"lang", required_argument, NULL, OPT_LANG},
     {"mode", required_argument, NULL, OPT_MODE},
     {"wo_staged", no_argument, NULL, OPT_WO_STAGED},
     {"buggy_input_dir", required_argument, NULL, OPT_BUGGY_INPUT_DIR},
@@ -34,6 +36,7 @@ option longopts[] = {
 
 std::string DLL;
 std::string DLL_VERSION;
+std::string LANG;
 std::string MODE = "driver";
 bool WO_STAGED = false;
 fs::path BUGGY_INPUT_DIR_PATH;
@@ -45,6 +48,8 @@ void print_usage(int exit_code, char* program_name) {
       "    --dll                  Target deep learning library. Should be one "
       "of {torch, tf}.\n"
       "    --dll_version          Version of DL library.\n"
+      "    --lang.                API language. Should be one of {cpp, py}. "
+      "(default=cpp)\n"
       "    --mode                 Gen mode. Should be one of {driver, pov}. "
       "(default=driver)\n"
       "    --wo_staged            For ablation study. Turn off staged "
@@ -67,6 +72,9 @@ void parse_arg(int argc, char** argv) {
         break;
       case OPT_DLL_VERSION:
         DLL_VERSION = optarg;
+        break;
+      case OPT_LANG:
+        LANG = optarg;
         break;
       case OPT_MODE:
         MODE = optarg;
